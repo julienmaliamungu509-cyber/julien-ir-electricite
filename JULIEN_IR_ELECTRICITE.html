@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b70">
+  <meta name="description" content="JULIEN. IR ÉLECTRICITÉ — services électriques, dépannage et contact.">
+  <title>JULIEN. IR ÉLECTRICITÉ</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root { --blue:#123b70; --blue2:#1e5aa0; --yellow:#ffd32a; --ink:#142235; --muted:#607086; --bg:#f3f7fc; }
+    * { box-sizing:border-box } body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; color:var(--ink); background:var(--bg); }
+    header { background:linear-gradient(135deg,var(--blue),var(--blue2)); color:white; padding:28px 20px 36px; border-bottom:6px solid var(--yellow); }
+    .wrap { max-width:980px; margin:auto; padding:0 18px; }
+    .brand { display:flex; align-items:center; gap:13px; font-weight:850; letter-spacing:.3px; font-size:clamp(21px,4vw,31px); }
+    .bolt { display:grid; place-items:center; width:52px; height:52px; border-radius:15px; background:var(--yellow); color:var(--blue); font-size:31px; }
+    .tag { margin:18px 0 0; color:#eaf2ff; font-size:16px; }
+    main { padding:24px 0 48px; }
+    .hero { background:white; border-radius:20px; padding:24px; box-shadow:0 8px 28px #123b7012; margin-top:-8px; }
+    h1 { font-size:clamp(25px,5vw,38px); line-height:1.1; margin:0 0 10px; color:var(--blue); }
+    h2 { color:var(--blue); margin:0 0 14px; font-size:22px; }
+    p { line-height:1.55 } .muted { color:var(--muted) }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    .btn { display:inline-block; border:0; border-radius:12px; padding:13px 17px; font-weight:750; text-decoration:none; cursor:pointer; font-size:15px; }
+    .primary { background:var(--yellow); color:#152c49; } .secondary { background:var(--blue); color:white; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin:22px 0; }
+    .card { background:white; padding:19px; border-radius:16px; box-shadow:0 5px 20px #123b700d; }
+    .emoji { font-size:27px; margin-bottom:8px; } .card h3 { margin:4px 0 7px; color:var(--blue); }
+    section { margin-top:26px; }
+    label { display:block; font-weight:700; margin:12px 0 6px; }
+    input, textarea { width:100%; border:1px solid #cbd7e6; border-radius:10px; padding:12px; font:inherit; background:#fff; }
+    textarea { min-height:100px; resize:vertical; }
+    .notice { background:#fff8d9; border-left:5px solid var(--yellow); padding:13px 15px; border-radius:9px; }
+    footer { background:#0c2c53; color:#dce8f7; padding:22px 0; text-align:center; }
+    @media(min-width:700px){ .hero{padding:34px} }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><span class="bolt">⚡</span><span>JULIEN. IR ÉLECTRICITÉ</span></div>
+    <p class="tag">Des services électriques avec sérieux et professionnalisme.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Bienvenue chez JULIEN. IR ÉLECTRICITÉ</h1>
+    <p class="muted">Installation, entretien et dépannage électrique. Contactez-nous pour présenter votre besoin et demander un devis.</p>
+    <div class="actions">
+      <a class="btn primary" href="#contact">Demander un devis</a>
+      <a class="btn secondary" href="#services">Voir les services</a>
+    </div>
+  </div>
+
+  <section id="services">
+    <h2>Nos services</h2>
+    <div class="grid">
+      <article class="card"><div class="emoji">💡</div><h3>Installation électrique</h3><p class="muted">Étude de vos besoins et réalisation d'installations adaptées.</p></article>
+      <article class="card"><div class="emoji">🛠️</div><h3>Dépannage</h3><p class="muted">Prise de contact pour signaler une panne et organiser une intervention.</p></article>
+      <article class="card"><div class="emoji">🔌</div><h3>Éclairage et prises</h3><p class="muted">Pose et remplacement d'équipements par une personne qualifiée.</p></article>
+      <article class="card"><div class="emoji">📋</div><h3>Conseils et devis</h3><p class="muted">Décrivez votre projet pour recevoir une réponse.</p></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>À propos</h2>
+    <div class="card"><p>JULIEN. IR ÉLECTRICITÉ accompagne les particuliers et les professionnels pour leurs besoins en électricité. Notre priorité : une intervention sérieuse et la sécurité des personnes.</p></div>
+  </section>
+
+  <section id="contact">
+    <h2>Demander un devis / Nous contacter</h2>
+    <div class="card">
+      <p class="muted">Remplissez ce formulaire : votre application préparera un message WhatsApp. Le numéro professionnel doit être ajouté avant la mise en ligne.</p>
+      <form id="quoteForm">
+        <label for="client">Votre nom</label><input id="client" required placeholder="Votre nom">
+        <label for="phone">Votre numéro de téléphone</label><input id="phone" placeholder="Votre numéro">
+        <label for="need">Votre besoin</label>
+        <select id="need" style="width:100%;padding:12px;border:1px solid #cbd7e6;border-radius:10px;font:inherit">
+          <option>Installation électrique</option><option>Dépannage</option><option>Éclairage / prises</option><option>Demande de devis</option><option>Autre demande</option>
+        </select>
+        <label for="details">Détails</label><textarea id="details" placeholder="Expliquez brièvement votre demande"></textarea>
+        <div class="actions"><button class="btn primary" type="submit">Préparer le message WhatsApp</button></div>
+      </form>
+      <p id="formNote" class="muted" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="notice"><strong>Important — sécurité :</strong> en cas d'odeur de brûlé, d'étincelles ou de câble endommagé, éloignez-vous et contactez un électricien qualifié. Ne touchez pas aux fils ou installations sous tension.</div>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> JULIEN. IR ÉLECTRICITÉ · Bleu & jaune</div></footer>
+<script>
+  // À CONFIGURER : remplacez le texte ci-dessous par le numéro WhatsApp professionnel,
+  // avec indicatif du pays, sans +, espaces ni tirets. Exemple de format : 243XXXXXXXXX
+  const WHATSAPP_NUMBER = "243826219317";
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("quoteForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const name = document.getElementById("client").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const need = document.getElementById("need").value;
+    const details = document.getElementById("details").value.trim();
+    const msg = `Bonjour JULIEN. IR ÉLECTRICITÉ,\nNom : ${name}\nTéléphone : ${phone}\nBesoin : ${need}\nDétails : ${details}`;
+    if (WHATSAPP_NUMBER.startsWith("REMPLACER")) {
+      document.getElementById("formNote").textContent = "Le formulaire fonctionne. Ajoutez votre numéro WhatsApp professionnel dans le fichier index.html pour activer l'envoi.";
+      return;
+    }
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  });
+  if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
