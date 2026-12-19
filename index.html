@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0757b8">
+<title>JULIEN.IR ÉLECTRICITÉ</title>
+<style>
+:root{--blue:#0757b8;--blue2:#0b73df;--yellow:#ffd21f;--ink:#172033;--muted:#5b6575;--bg:#f3f7fc;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--blue),var(--blue2));color:white;padding:20px 18px 24px;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:clamp(21px,5vw,29px);font-weight:800;letter-spacing:.2px}
+.brand span{color:var(--yellow)}
+.menu-wrap{position:relative}.menu-btn{border:2px solid rgba(255,255,255,.65);background:rgba(255,255,255,.12);color:white;border-radius:12px;font-size:25px;width:46px;height:44px;cursor:pointer}
+.menu{display:none;position:absolute;right:0;top:52px;background:white;color:var(--ink);width:220px;border-radius:12px;box-shadow:0 8px 28px #001c4433;overflow:hidden;z-index:5}
+.menu.open{display:block}.menu button{display:block;width:100%;padding:15px;text-align:left;border:0;background:white;color:var(--ink);font-size:16px;cursor:pointer}.menu button:active{background:#eaf2ff}
+.hero{padding-top:24px}.hero h1{font-size:25px;margin:0 0 9px}.hero p{margin:0;color:#eaf3ff;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:18px}
+.card{background:white;border-radius:18px;padding:20px;margin:0 0 16px;box-shadow:0 4px 18px #092b5010}
+h2{margin:0 0 14px;color:var(--blue);font-size:22px}
+p{line-height:1.55}.services{padding-left:20px;line-height:1.9;margin:8px 0}
+.contact{font-weight:700;color:var(--blue);font-size:18px}
+.yellow-line{height:5px;width:76px;background:var(--yellow);border-radius:5px;margin:10px 0 16px}
+button.primary{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer}
+button.secondary{background:#fff;border:1px solid #cbd5e1;color:var(--blue);border-radius:12px;padding:12px 16px;font-size:15px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+#quizView{display:none}#homeView{display:block}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.progress{height:9px;background:#e7edf5;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress>div{height:100%;width:0;background:var(--yellow);transition:width .2s}
+.question{font-size:19px;font-weight:700;line-height:1.45;margin:18px 0}
+.answers{display:grid;gap:10px}
+.answer{width:100%;text-align:left;padding:14px;border:2px solid #dbe4ef;border-radius:12px;background:white;color:var(--ink);font-size:16px;cursor:pointer}
+.answer.selected{border-color:var(--blue);background:#edf5ff}
+.answer.correct{border-color:#18864b;background:#eaf8f0}.answer.wrong{border-color:#c43d3d;background:#fff0f0}
+.feedback{padding:13px;border-radius:12px;margin-top:14px;line-height:1.5;display:none}
+.feedback.show{display:block}.feedback.good{background:#eaf8f0;color:#145c35}.feedback.bad{background:#fff0f0;color:#8a2525}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.small{color:var(--muted);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 18px 28px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand">JULIEN.IR <span>ÉLECTRICITÉ</span></div>
+  <div class="menu-wrap">
+   <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu">⋮</button>
+   <div class="menu" id="menu">
+    <button id="quizMenu">📝 Quiz : 50 questions</button>
+    <button id="homeMenu">⌂ Accueil</button>
+   </div>
+  </div>
+ </div>
+ <div class="hero"><h1>Bienvenue dans mon application officielle !</h1><p>Services et apprentissage en électricité.</p></div>
+</header>
+<main>
+ <section id="homeView">
+  <div class="card">
+   <h2>Nos services</h2><div class="yellow-line"></div>
+   <ul class="services">
+    <li>Installation électrique</li><li>Dépannage électrique</li><li>Maintenance électrique</li><li>Câblage et rénovation</li><li>Conseils en électricité</li>
+   </ul>
+  </div>
+  <div class="card">
+   <h2>Contact</h2><div class="yellow-line"></div>
+   <p>Pour toute information sur nos services :</p>
+   <p class="contact">Téléphone : 0826219317</p>
+  </div>
+  <div class="card">
+   <h2>À propos</h2><div class="yellow-line"></div>
+   <p>JULIEN.IR ÉLECTRICITÉ — votre espace d'information et d'apprentissage en électricité.</p>
+   <p class="small">Pour votre sécurité, les travaux électriques doivent être confiés à une personne qualifiée. Ne manipulez jamais une installation sous tension.</p>
+  </div>
+ </section>
+
+ <section id="quizView">
+  <div class="card">
+   <div class="quiz-head"><h2 style="margin:0">Quiz d'électricité</h2><span id="counter" class="small">Question 1 / 50</span></div>
+   <div class="progress"><div id="progressBar"></div></div>
+   <div id="quizStart">
+    <p>Teste tes connaissances avec 50 questions à choix multiples. Choisis une réponse parmi A, B, C et D, puis valide pour voir la correction.</p>
+    <p class="small">Ce quiz est pédagogique. Il ne remplace pas une formation pratique encadrée ni les règles de sécurité locales.</p>
+    <button class="primary" id="startBtn">Commencer le quiz</button>
+   </div>
+   <div id="quizPlay" class="hidden">
+    <div class="question" id="questionText"></div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="actions">
+     <button class="primary" id="checkBtn" disabled>Valider ma réponse</button>
+     <button class="primary hidden" id="nextBtn">Question suivante</button>
+    </div>
+   </div>
+   <div id="quizResult" class="hidden">
+    <h2>Résultat final</h2>
+    <p id="scoreText" style="font-size:23px;font-weight:800"></p>
+    <p id="scoreMessage"></p>
+    <button class="primary" id="restartBtn">Recommencer</button>
+    <button class="secondary" id="backBtn">Retour à l'accueil</button>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>© JULIEN.IR ÉLECTRICITÉ · Bleu et jaune</footer>
+<script>
+const questions = [
+{q:"Quelle est l'unité de mesure de la tension électrique ?",a:["L'ampère","Le volt","Le watt","L'ohm"],c:1,e:"La tension électrique se mesure en volts (V)."},
+{q:"Quelle est l'unité de mesure de l'intensité du courant ?",a:["L'ampère","Le volt","Le watt","Le joule"],c:0,e:"L'intensité du courant se mesure en ampères (A)."},
+{q:"Quelle est l'unité de mesure de la résistance électrique ?",a:["Le watt","Le volt","L'ohm","L'ampère"],c:2,e:"La résistance électrique se mesure en ohms (Ω)."},
+{q:"Quelle unité utilise-t-on pour mesurer la puissance électrique ?",a:["Le mètre","Le watt","L'ohm","Le volt"],c:1,e:"La puissance électrique se mesure en watts (W)."},
+{q:"Quel appareil sert à mesurer une tension ?",a:["Un thermomètre","Un voltmètre","Une balance","Un chronomètre"],c:1,e:"Un voltmètre mesure la tension électrique."},
+{q:"Quel appareil mesure l'intensité du courant ?",a:["Un ampèremètre","Un voltmètre","Un baromètre","Un ohmmètre uniquement"],c:0,e:"Un ampèremètre mesure l'intensité du courant."},
+{q:"Quel appareil permet de mesurer une résistance ?",a:["Un tachymètre","Un ohmmètre","Un thermomètre","Un luxmètre"],c:1,e:"Un ohmmètre mesure la résistance électrique."},
+{q:"Que signifie le symbole V sur un appareil de mesure ?",a:["Vitesse","Volt","Volume","Valeur"],c:1,e:"V est le symbole du volt, unité de tension."},
+{q:"Que signifie le symbole A en électricité ?",a:["Ampère","Alternatif","Aluminium","Atome"],c:0,e:"A est le symbole de l'ampère."},
+{q:"Que signifie le symbole Ω ?",a:["Watt","Ohm","Volt","Ampère"],c:1,e:"La lettre grecque oméga (Ω) représente l'ohm."},
+{q:"Quel matériau conduit généralement bien l'électricité ?",a:["Le cuivre","Le bois sec","Le plastique","Le verre"],c:0,e:"Le cuivre est un bon conducteur électrique."},
+{q:"Le plastique est généralement considéré comme :",a:["Un conducteur parfait","Un isolant","Une source d'énergie","Un fusible"],c:1,e:"Le plastique est généralement isolant, selon sa composition et son état."},
+{q:"Quel est le rôle principal d'un fusible ?",a:["Augmenter la tension","Protéger contre les surintensités","Éclairer une pièce","Mesurer la puissance"],c:1,e:"Un fusible coupe le circuit lorsqu'un courant trop élevé le traverse."},
+{q:"Quel est le rôle d'un disjoncteur ?",a:["Protéger un circuit en coupant le courant en cas de défaut","Produire du courant","Stocker l'électricité","Mesurer la température"],c:0,e:"Un disjoncteur interrompt le courant lorsque certaines conditions anormales sont détectées."},
+{q:"À quoi sert un interrupteur dans un circuit simple ?",a:["À commander l'ouverture ou la fermeture du circuit","À mesurer la résistance","À produire de l'énergie","À stocker le courant"],c:0,e:"Un interrupteur permet de commander un circuit."},
+{q:"Quel est le rôle d'une prise électrique ?",a:["Relier un appareil au réseau électrique","Mesurer la fréquence","Produire de la lumière","Remplacer un disjoncteur"],c:0,e:"Une prise permet de raccorder un appareil à une alimentation électrique."},
+{q:"Que signifie le sigle AC ?",a:["Courant alternatif","Courant arrêté","Ampère continu","Action contrôlée"],c:0,e:"AC signifie courant alternatif."},
+{q:"Que signifie le sigle DC ?",a:["Courant direct/continu","Courant double","Défaut de circuit","Disjoncteur central"],c:0,e:"DC désigne le courant continu."},
+{q:"Dans un circuit en série, les composants sont placés :",a:["Sur plusieurs branches indépendantes","Les uns à la suite des autres dans une même boucle","Sans aucun fil","Uniquement en parallèle"],c:1,e:"Dans un circuit en série, les composants se suivent dans une seule boucle."},
+{q:"Dans un circuit en parallèle, les composants sont placés :",a:["Sur des branches différentes","Tous dans une seule suite","Sans alimentation","Dans un seul composant"],c:0,e:"Un circuit en parallèle comporte plusieurs branches."},
+{q:"Quelle formule exprime la loi d'Ohm ?",a:["U = R × I","U = R + I","P = U + I","I = U × R"],c:0,e:"La loi d'Ohm s'écrit U = R × I."},
+{q:"Dans la formule P = U × I, P représente :",a:["La puissance","La pression","La période","La polarité"],c:0,e:"P représente la puissance électrique."},
+{q:"Quelle est l'unité de fréquence électrique ?",a:["Le hertz","Le watt","Le volt","Le mètre"],c:0,e:"La fréquence se mesure en hertz (Hz)."},
+{q:"Que désigne généralement la terre de protection ?",a:["Une protection destinée à réduire le risque de choc électrique","Un fil décoratif","Un conducteur de phase","Un appareil de mesure"],c:0,e:"La mise à la terre participe à la protection des personnes en cas de défaut."},
+{q:"Quelle attitude adopter devant un fil électrique dénudé ?",a:["Le toucher rapidement","S'en éloigner et prévenir un adulte ou un professionnel qualifié","Verser de l'eau dessus","Le tirer"],c:1,e:"Ne touche pas un fil dénudé. Éloigne-toi et fais intervenir une personne qualifiée."},
+{q:"Que faire si une personne semble en contact avec l'électricité ?",a:["La toucher immédiatement","Couper l'alimentation sans se mettre en danger et appeler les secours","Verser de l'eau","Attendre sans prévenir personne"],c:1,e:"Ne touche jamais directement la personne tant que le danger électrique n'est pas écarté. Appelle les secours."},
+{q:"Pourquoi l'eau près d'une installation électrique est-elle dangereuse ?",a:["Elle peut favoriser le passage du courant et le choc électrique","Elle augmente la lumière","Elle bloque toujours le courant","Elle refroidit les fils"],c:0,e:"L'humidité peut augmenter le risque de choc électrique. Garde l'eau loin des équipements."},
+{q:"Avant toute intervention électrique, quelle précaution est essentielle ?",a:["Travailler sous tension","Faire mettre hors tension et vérifier l'absence de tension par une personne compétente","Porter des bijoux métalliques","Mouiller les mains"],c:1,e:"La mise hors tension et la vérification d'absence de tension sont des étapes essentielles réalisées par une personne compétente."},
+{q:"Pourquoi ne faut-il pas surcharger une multiprise ?",a:["Cela peut provoquer une surchauffe et un incendie","Cela améliore le rendement","Cela réduit toujours la consommation","Cela protège le réseau"],c:0,e:"Une surcharge peut entraîner une surchauffe. Respecte les limites indiquées par le fabricant."},
+{q:"Quel équipement protège notamment les yeux lors de travaux adaptés ?",a:["Des lunettes de protection","Des sandales","Une écharpe","Des écouteurs"],c:0,e:"Les lunettes de protection sont utilisées lorsque l'évaluation des risques l'exige."},
+{q:"Que doit-on faire d'un câble dont l'isolant est abîmé ?",a:["Continuer à l'utiliser","Le faire remplacer ou contrôler par une personne qualifiée","Le cacher sous un tapis","Le réparer avec du papier"],c:1,e:"Un câble endommagé doit être retiré du service et contrôlé ou remplacé."},
+{q:"Quel est le rôle d'une batterie ?",a:["Stocker de l'énergie électrique sous forme chimique","Mesurer la résistance","Couper automatiquement tous les défauts","Éclairer sans énergie"],c:0,e:"Une batterie stocke de l'énergie et peut la restituer sous forme électrique."},
+{q:"Quel composant transforme souvent l'énergie électrique en lumière ?",a:["Une lampe","Un fusible","Un interrupteur","Un disjoncteur"],c:0,e:"Une lampe convertit l'énergie électrique en lumière et en chaleur."},
+{q:"Quel composant peut transformer l'énergie électrique en mouvement ?",a:["Un moteur électrique","Un fusible","Une prise","Un isolant"],c:0,e:"Un moteur électrique convertit l'énergie électrique en énergie mécanique."},
+{q:"Quel est le rôle d'un transformateur ?",a:["Modifier un niveau de tension en courant alternatif","Mesurer la masse","Stocker de l'eau","Remplacer tous les câbles"],c:0,e:"Un transformateur permet d'élever ou d'abaisser une tension alternative."},
+{q:"Que signifie kWh sur une facture d'électricité ?",a:["Kilowattheure, une unité d'énergie","Kilowatt par heure, une unité de tension","Kilo-ohm","Courant continu"],c:0,e:"Le kilowattheure (kWh) est une unité d'énergie."},
+{q:"Un appareil de 1000 W correspond à :",a:["1 kW","10 kW","100 kW","0,01 kW"],c:0,e:"1000 watts équivalent à 1 kilowatt."},
+{q:"Quel geste aide à économiser l'électricité ?",a:["Éteindre les éclairages inutiles","Laisser tous les appareils allumés","Ouvrir le réfrigérateur longtemps","Utiliser des appareils abîmés"],c:0,e:"Éteindre les éclairages inutiles réduit la consommation."},
+{q:"Quel type de lampe consomme généralement moins qu'une lampe à incandescence pour un éclairage comparable ?",a:["Lampe LED","Bougie électrique","Lampe chauffante","Aucune lampe"],c:0,e:"Les LED sont généralement plus efficaces énergétiquement."},
+{q:"Quel est le rôle d'un tableau électrique ?",a:["Répartir et protéger les circuits d'une installation","Produire toute l'électricité du quartier","Mesurer la pluie","Stocker les outils"],c:0,e:"Le tableau regroupe des dispositifs de commande et de protection des circuits."},
+{q:"À quoi sert un schéma électrique ?",a:["Représenter les éléments et les connexions d'un circuit","Décorer un mur","Mesurer la température","Remplacer les protections"],c:0,e:"Un schéma facilite la compréhension et l'étude d'un circuit."},
+{q:"Que représente souvent le symbole d'une lampe sur un schéma ?",a:["Un cercle avec une croix","Un triangle plein","Une ligne ondulée seule","Un carré noir"],c:0,e:"Dans les schémas simples, une lampe est souvent représentée par un cercle avec une croix."},
+{q:"Que peut indiquer une odeur de brûlé provenant d'un appareil électrique ?",a:["Un possible défaut ou une surchauffe","Un fonctionnement toujours normal","Une économie d'énergie","Une bonne mise à la terre"],c:0,e:"Éloigne-toi, cesse d'utiliser l'appareil si cela peut être fait sans danger et demande une vérification qualifiée."},
+{q:"Pourquoi faut-il utiliser du matériel électrique adapté à son usage ?",a:["Pour respecter les caractéristiques et les protections prévues","Pour rendre les fils plus jolis","Pour éviter de lire les notices","Pour augmenter le bruit"],c:0,e:"Un matériel adapté à son usage réduit les risques et améliore la fiabilité."},
+{q:"Que signifie IP dans l'indice IP d'un équipement ?",a:["Indice de protection","Intensité de puissance","Installation parallèle","Interrupteur principal"],c:0,e:"L'indice IP décrit notamment la protection contre l'accès aux parties dangereuses et contre l'entrée de corps solides et d'eau."},
+{q:"Quel est le bon réflexe si un disjoncteur déclenche à répétition ?",a:["Le bloquer en position marche","Faire rechercher la cause par une personne qualifiée","Le remplacer par un fil","Ignorer le problème"],c:1,e:"Des déclenchements répétés peuvent signaler un défaut. Ne contourne jamais une protection."},
+{q:"Pourquoi ne faut-il jamais remplacer un fusible par un objet métallique ?",a:["Cela supprime une protection et crée un risque grave","Cela améliore la protection","Cela mesure la tension","Cela économise l'énergie"],c:0,e:"Un objet métallique ne remplace pas un fusible adapté et peut provoquer un danger grave."},
+{q:"Quel est l'objectif principal des règles de sécurité électrique ?",a:["Protéger les personnes et les biens","Augmenter la consommation","Accélérer les travaux à tout prix","Supprimer les contrôles"],c:0,e:"Les règles de sécurité visent à prévenir les chocs électriques, incendies et autres accidents."},
+{q:"Qui doit réaliser une réparation sur une installation électrique fixe ?",a:["Une personne qualifiée et autorisée","N'importe quel passant","Un enfant seul","Une personne sans formation"],c:0,e:"Les réparations d'une installation fixe doivent être confiées à une personne qualifiée et autorisée."},
+{q:"Quelle information faut-il lire avant d'utiliser un appareil électrique ?",a:["Sa notice et ses caractéristiques de sécurité","La couleur du carton seulement","Le nom du magasin uniquement","Aucune information"],c:0,e:"La notice précise les conditions d'utilisation et les précautions du fabricant."},
+{q:"Que faut-il faire avec un appareil électrique qui a pris l'eau ?",a:["Le brancher pour le tester","Ne pas l'utiliser et demander un contrôle qualifié","Le chauffer au feu","Le secouer puis le brancher"],c:1,e:"N'utilise pas un appareil mouillé. Fais-le contrôler par une personne compétente."},
+{q:"Quelle proposition décrit le mieux un circuit électrique fermé ?",a:["Le courant peut circuler dans une boucle complète","Le circuit est coupé partout","Il n'y a aucun conducteur","La pile est absente"],c:0,e:"Un circuit fermé forme une boucle complète qui peut permettre au courant de circuler."}
+];
+
+const menuBtn=document.getElementById('menuBtn'), menu=document.getElementById('menu');
+const homeView=document.getElementById('homeView'), quizView=document.getElementById('quizView');
+menuBtn.addEventListener('click',()=>menu.classList.toggle('open'));
+document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap'))menu.classList.remove('open')});
+function showHome(){homeView.style.display='block';quizView.style.display='none';menu.classList.remove('open')}
+function showQuiz(){homeView.style.display='none';quizView.style.display='block';menu.classList.remove('open');window.scrollTo(0,0)}
+document.getElementById('quizMenu').addEventListener('click',showQuiz);
+document.getElementById('homeMenu').addEventListener('click',showHome);
+let index=0,score=0,selected=null,answered=false;
+const $=id=>document.getElementById(id);
+function startQuiz(){index=0;score=0;$('quizStart').classList.add('hidden');$('quizResult').classList.add('hidden');$('quizPlay').classList.remove('hidden');renderQuestion()}
+function renderQuestion(){
+ selected=null;answered=false;const q=questions[index];
+ $('counter').textContent=`Question ${index+1} / ${questions.length}`;
+ $('progressBar').style.width=`${index/questions.length*100}%`;
+ $('questionText').textContent=q.q;$('answers').innerHTML='';$('feedback').className='feedback';$('feedback').textContent='';
+ q.a.forEach((answer,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+answer;b.addEventListener('click',()=>{if(answered)return;selected=i;document.querySelectorAll('.answer').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');$('checkBtn').disabled=false});$('answers').appendChild(b)});
+ $('checkBtn').disabled=true;$('checkBtn').classList.remove('hidden');$('nextBtn').classList.add('hidden');
+}
+function checkAnswer(){
+ if(selected===null||answered)return;answered=true;const q=questions[index];const buttons=[...document.querySelectorAll('.answer')];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('correct');if(i===selected&&selected!==q.c)b.classList.add('wrong')});
+ const good=selected===q.c;if(good)score++;
+ $('feedback').className='feedback show '+(good?'good':'bad');
+ $('feedback').textContent=(good?'Bonne réponse ! ':'Réponse incorrecte. ')+q.e;
+ $('checkBtn').classList.add('hidden');$('nextBtn').classList.remove('hidden');$('nextBtn').textContent=index===questions.length-1?'Voir mon résultat':'Question suivante';
+}
+function nextQuestion(){index++;if(index<questions.length)renderQuestion();else showResult()}
+function showResult(){
+ $('quizPlay').classList.add('hidden');$('quizResult').classList.remove('hidden');$('progressBar').style.width='100%';
+ $('scoreText').textContent=`${score} / ${questions.length} — ${Math.round(score/questions.length*100)} %`;
+ $('scoreMessage').textContent=score>=40?'Excellent travail ! Continue à apprendre en respectant toujours les règles de sécurité.':score>=25?'Bon effort ! Relis les explications et entraîne-toi encore.':'Continue à apprendre progressivement et révise les corrections. Chaque progrès compte.';
+}
+function restart(){ $('quizResult').classList.add('hidden');$('quizStart').classList.remove('hidden');$('progressBar').style.width='0%';$('counter').textContent='Question 1 / 50';}
+$('startBtn').addEventListener('click',startQuiz);$('checkBtn').addEventListener('click',checkAnswer);$('nextBtn').addEventListener('click',nextQuestion);$('restartBtn').addEventListener('click',restart);$('backBtn').addEventListener('click',showHome);
+</script>
+</body>
+</html>
